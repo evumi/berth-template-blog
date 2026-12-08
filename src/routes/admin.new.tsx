@@ -1,0 +1,1 @@
+import { createFileRoute } from '@tanstack/react-router';import { PostForm } from '../components/post-form';export const Route=createFileRoute('/admin/new')({component:()=>{const {admin}=Route.useRouteContext();return <PostForm key="new" media={admin.media}/>;}});

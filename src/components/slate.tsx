@@ -1,0 +1,14 @@
+// Adapted from virgoone/meme slate-post-block.tsx and article-shell-highlight.tsx; see NOTICE.
+import { Fragment,type ReactNode } from 'react';
+import { createHighlighterCoreSync } from 'shiki/core';import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
+import javascript from 'shiki/langs/javascript.mjs';import typescript from 'shiki/langs/typescript.mjs';import shellscript from 'shiki/langs/shellscript.mjs';import theme from 'shiki/themes/github-light-default.mjs';
+import { safeUrl,plainText,validateContent,type SlateNode } from '../lib/content';
+const highlighter=createHighlighterCoreSync({langs:[javascript,typescript,shellscript],themes:[theme],engine:createJavaScriptRegexEngine()});
+function Code({code,lang}:{code:string;lang:unknown}){let tokens:ReactNode=code;const language=typeof lang==='string'?({js:'javascript',ts:'typescript',bash:'shellscript',sh:'shellscript'}[lang]||lang):'';if(code.length<20000&&['javascript','typescript','shellscript'].includes(language)){try{tokens=highlighter.codeToTokens(code,{lang:language,theme:'github-light-default'}).tokens.map((line,i)=><Fragment key={i}>{i>0?'\n':''}{line.map((t,j)=><span key={j} style={{color:t.color}}>{t.content}</span>)}</Fragment>);}catch{}}return <figure className="article-code"><figcaption>{language||'text'}</figcaption><pre tabIndex={0}><code>{tokens}</code></pre></figure>;}
+function render(n:SlateNode):ReactNode {
+ if(typeof n.text==='string'){let t:ReactNode=n.text;if(n.bold)t=<strong>{t}</strong>;if(n.italic)t=<em>{t}</em>;if(n.code)t=<code>{t}</code>;if(n.strikethrough)t=<s>{t}</s>;if(n.underline)t=<u>{t}</u>;return t;}
+ const children=n.children?.map((v,i)=><Fragment key={i}>{render(v)}</Fragment>);
+ if(/^h[1-6]$/.test(n.type||'')){const H=n.type as 'h2';return <H>{children}</H>;}
+ switch(n.type){case 'a':return <a href={safeUrl(n.url)} rel="noreferrer">{children}</a>;case 'img':case 'image':{const u=safeUrl(n.url);return u?<figure><img src={u} alt={typeof n.alt==='string'?n.alt:''} loading="lazy"/></figure>:null;}case 'code':case 'code_block':return <Code code={n.children?.map(plainText).join('\n')||''} lang={n.lang}/>;case 'code_drawing':case 'excalidraw':return <p className="muted">This embedded drawing is not supported.</p>;case 'blockquote':return <blockquote>{children}</blockquote>;case 'hr':return <hr/>;case 'ul':return <ul>{children}</ul>;case 'ol':return <ol>{children}</ol>;case 'li':return <li>{children}</li>;case 'table':return <div className="table-scroll"><table><tbody>{children}</tbody></table></div>;case 'tr':return <tr>{children}</tr>;case 'td':return <td>{children}</td>;case 'th':return <th>{children}</th>;default:if(n.listStyleType)return <ul><li>{children}</li></ul>;return <p>{children}</p>;}
+}
+export function Slate({value}:{value:unknown}){return <div className="prose">{validateContent(value).map((n,i)=><Fragment key={i}>{render(n)}</Fragment>)}</div>;}

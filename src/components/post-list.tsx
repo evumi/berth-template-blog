@@ -1,0 +1,3 @@
+// Adapted from virgoone/meme apps/web/src/lib/post-list.tsx; see NOTICE.
+import { Link } from '@tanstack/react-router';
+export function PostRow({post}:{post:{slug:string;title:string;description:string;readingTime:number;publishedAt:number|null}}){return <li><Link to="/$slug" params={{slug:post.slug}} className="site-row"><h2 className="site-row__title">{post.title}</h2><span className="site-row__meta"><span>{post.readingTime} min read</span><time dateTime={new Date(post.publishedAt!).toISOString()}>{new Date(post.publishedAt!).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time></span>{post.description&&<p className="site-row__desc">{post.description}</p>}<span className="row-arrow" aria-hidden="true">↗</span></Link></li>;}

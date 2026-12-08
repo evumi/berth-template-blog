@@ -1,0 +1,1 @@
+{"worker":{"framework":"tanstack-start","build":["bun","run","build"],"entry":"dist/server/server.js","assets":"dist/client"},"capabilities":["kv","storage"],"buckets":[{"name":"media","permission":"write"}],"predeploy":["bun","run","db:migrate"]}

@@ -1,0 +1,1 @@
+export function isAdmin(email: string, verified: boolean, admins = process.env.ADMIN_EMAILS || '') { return verified && new Set(admins.split(',').map(v=>v.trim().toLowerCase()).filter(Boolean)).has(email.toLowerCase()); }

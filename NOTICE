@@ -1,0 +1,17 @@
+Berth Blog Template
+Copyright 2025-2026 The Berth Authors
+
+This product includes software developed by the Berth project
+(https://github.com/evumi/berth), licensed under the Apache License, Version 2.0.
+
+Portions of this template were adapted from virgoone/meme
+(https://github.com/virgoone/meme, commit cb04344043c74900918d06fc5f54791e2dcfea98)
+and are distributed here under the Apache License, Version 2.0 with the author's
+permission.
+
+The remote editor loads virgoone/editor-widget
+(https://github.com/virgoone/editor-widget, commit
+1311077aea7a23eb8839f72daed5cead6acd4a1a), Copyright (c) 2026 VirgoOne,
+licensed under the MIT License. Its notice is retained in
+licenses/editor-widget.txt. The widget is loaded remotely only by the
+authenticated editing page.
